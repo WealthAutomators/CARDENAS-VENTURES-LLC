@@ -3,138 +3,193 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Menu, ShoppingBag, User, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { company } from "@/data/company";
-import { navigationLinks } from "@/data/navigation";
+import { categoryRailLinks, navigationLinks } from "@/data/navigation";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { Container } from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export function Navbar() {
+interface NavbarProps {
+  scrolled?: boolean;
+  searchOpen?: boolean;
+  onToggleSearch?: () => void;
+}
+
+function isActivePath(pathname: string, href: string) {
+  const [path] = href.split("?");
+  if (path === "/") return pathname === "/";
+  return pathname === path || pathname.startsWith(`${path}/`);
+}
+
+export function Navbar({ scrolled = false, searchOpen = false, onToggleSearch }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const pathname = usePathname();
+  const [lastPathname, setLastPathname] = useState(pathname);
   const { itemCount } = useCart();
   const { wishlist } = useWishlist();
 
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setMobileOpen(false);
+  }
+
+  const iconButton =
+    "relative inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-primary/[0.07] cursor-pointer";
+
   return (
-    <header className="border-b border-border bg-white">
+    <div className="bg-background">
       <Container>
-        <div className="flex h-14 items-center gap-4 lg:h-16">
-          <Link href="/" className="flex shrink-0 items-center">
+        <div
+          className={cn(
+            "flex items-center gap-4 transition-all duration-300",
+            scrolled ? "h-14 lg:h-16" : "h-16 lg:h-20"
+          )}
+        >
+          <Link href="/" className="flex shrink-0 items-center" aria-label={company.name}>
             <Image
               src="/logo/logo.svg"
               alt={company.name}
               width={220}
               height={44}
               priority
-              className="h-10 w-auto sm:h-11 lg:h-12"
+              className={cn(
+                "w-auto transition-all duration-300",
+                scrolled ? "h-8 lg:h-9" : "h-9 lg:h-11"
+              )}
             />
           </Link>
 
           <nav className="hidden flex-1 justify-center lg:flex">
-            <ul className="flex items-center gap-0.5">
-              {navigationLinks.map((link) => (
-                <li
-                  key={link.href}
-                  className="relative"
-                  onMouseEnter={() => link.children && setActiveDropdown(link.label)}
-                  onMouseLeave={() => setActiveDropdown(null)}
-                >
-                  <Link
-                    href={link.href}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-primary/5 hover:text-primary"
-                  >
-                    {link.label}
-                  </Link>
-                  {link.children && activeDropdown === link.label && (
-                    <div className="absolute left-0 top-full z-50 mt-1 min-w-[210px] rounded-xl border border-border bg-white py-1.5 shadow-lg">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block px-3 py-2 text-sm text-foreground hover:bg-muted hover:text-primary"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              ))}
+            <ul className="flex items-center gap-1">
+              {navigationLinks.map((link) => {
+                const active = isActivePath(pathname, link.href);
+                return (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "relative block px-3 py-2 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors",
+                        active ? "text-primary" : "text-primary/70 hover:text-primary"
+                      )}
+                    >
+                      {link.label}
+                      <span
+                        className={cn(
+                          "absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-accent transition-transform duration-300",
+                          active ? "scale-x-100" : "scale-x-0"
+                        )}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
-            <Button variant="ghost" size="icon" asChild className="relative h-9 w-9">
-              <Link href="/wishlist" aria-label="Wishlist">
-                <Heart className="h-[18px] w-[18px]" />
-                {wishlist.length > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">
-                    {wishlist.length}
-                  </span>
-                )}
-              </Link>
-            </Button>
+            <button
+              type="button"
+              onClick={onToggleSearch}
+              className={cn(iconButton, searchOpen && "bg-primary/[0.07]")}
+              aria-label={searchOpen ? "Close search" : "Open search"}
+              aria-expanded={searchOpen}
+            >
+              {searchOpen ? <X className="h-[19px] w-[19px]" /> : <Search className="h-[19px] w-[19px]" />}
+            </button>
 
-            <Button variant="ghost" size="icon" asChild className="h-9 w-9">
-              <Link href="/profile" aria-label="Log in">
-                <User className="h-[18px] w-[18px]" />
-              </Link>
-            </Button>
+            <Link href="/wishlist" className={cn(iconButton, "hidden sm:inline-flex")} aria-label="Wishlist">
+              <Heart className="h-[19px] w-[19px]" />
+              {wishlist.length > 0 && (
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
 
-            <Button variant="ghost" size="icon" asChild className="relative h-9 w-9">
-              <Link href="/cart" aria-label="Cart">
-                <ShoppingBag className="h-[18px] w-[18px]" />
-                {itemCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
-                    {itemCount}
-                  </span>
-                )}
-              </Link>
-            </Button>
+            <Link href="/profile" className={cn(iconButton, "hidden sm:inline-flex")} aria-label="Account">
+              <User className="h-[19px] w-[19px]" />
+            </Link>
 
-            <Button variant="ghost" size="icon" className="h-9 w-9 lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-              {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
-            </Button>
+            <Link href="/cart" className={iconButton} aria-label="Cart">
+              <ShoppingBag className="h-[19px] w-[19px]" />
+              {itemCount > 0 && (
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">
+                  {itemCount}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              className={cn(iconButton, "lg:hidden")}
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-[19px] w-[19px]" /> : <Menu className="h-[19px] w-[19px]" />}
+            </button>
           </div>
         </div>
       </Container>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-white lg:hidden">
-          <Container className="py-3">
-            <ul className="space-y-0.5">
+        <div className="border-t border-border bg-background lg:hidden">
+          <Container className="py-4">
+            <ul className="space-y-1">
               {navigationLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted"
+                    className="block rounded-lg px-3 py-2.5 font-heading text-sm font-semibold uppercase tracking-[0.1em] text-primary transition-colors hover:bg-primary/[0.06]"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
                   </Link>
-                  {link.children && (
-                    <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-border pl-3">
-                      {link.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-primary"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </li>
               ))}
             </ul>
+
+            <p className="mt-5 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Browse
+            </p>
+            <ul className="mt-2 grid grid-cols-2 gap-1">
+              {categoryRailLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="block rounded-lg px-3 py-2 text-sm text-foreground/80 transition-colors hover:bg-primary/[0.06] hover:text-primary"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
+              <Link
+                href="/wishlist"
+                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/[0.06]"
+                onClick={() => setMobileOpen(false)}
+              >
+                <Heart className="h-4 w-4" />
+                Wishlist {wishlist.length > 0 && `(${wishlist.length})`}
+              </Link>
+              <Link
+                href="/profile"
+                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/[0.06]"
+                onClick={() => setMobileOpen(false)}
+              >
+                <User className="h-4 w-4" />
+                Account
+              </Link>
+            </div>
           </Container>
         </div>
       )}
-    </header>
+    </div>
   );
 }

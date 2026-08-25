@@ -1,28 +1,28 @@
 import { HeroBanner } from "@/components/homepage/hero-banner";
-import { CategoryCarousel } from "@/components/homepage/category-carousel";
-import { DealsOfTheDay } from "@/components/homepage/deals-of-the-day";
-import { FeaturesRow } from "@/components/homepage/features-row";
-import { FeaturedCollection } from "@/components/homepage/featured-collection";
-import { PromotionalBanner } from "@/components/homepage/promotional-banner";
-import { BestSellers } from "@/components/homepage/best-sellers";
-import { AboutSection } from "@/components/homepage/about-section";
+import { HeroSupportCards } from "@/components/homepage/hero-support-cards";
+import { ExploreCategories } from "@/components/homepage/explore-categories";
+import { CardenasEdit } from "@/components/homepage/cardenas-edit";
 import { NewArrivals } from "@/components/homepage/new-arrivals";
+import { ShopByLifestyle } from "@/components/homepage/shop-by-lifestyle";
+import { BestSellers } from "@/components/homepage/best-sellers";
+import { FieldDeals } from "@/components/homepage/deals-of-the-day";
 import { CustomerReviews } from "@/components/homepage/customer-reviews";
+import { WhyCardenas } from "@/components/homepage/why-cardenas";
 import { Newsletter } from "@/components/homepage/newsletter";
 
 export default function HomePage() {
   return (
     <>
       <HeroBanner />
-      <CategoryCarousel />
-      <DealsOfTheDay />
-      <FeaturesRow />
-      <FeaturedCollection />
-      <PromotionalBanner />
-      <BestSellers />
-      <AboutSection />
+      <HeroSupportCards />
+      <ExploreCategories />
+      <CardenasEdit />
       <NewArrivals />
+      <ShopByLifestyle />
+      <BestSellers />
+      <FieldDeals />
       <CustomerReviews />
+      <WhyCardenas />
       <Newsletter />
     </>
   );

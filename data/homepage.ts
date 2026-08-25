@@ -8,110 +8,202 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    headline: "THE EVERYDAY,\nEXPLORED.",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "Discover useful products, fresh ideas and everyday upgrades for wherever life takes you.",
+    ctaText: "EXPLORE THE COLLECTION",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "SHOP NEW ARRIVALS",
+    secondaryCtaLink: "/new-arrivals",
   },
+];
+
+export const heroSupportCards = [
+  {
+    id: "1",
+    label: "TRAVEL",
+    title: "TRAVEL READY",
+    description: "Pack lighter, move easier.",
+    image: "/banners/promo-1.jpg",
+    href: "/shop?search=travel",
+  },
+  {
+    id: "2",
+    label: "OUTDOOR",
+    title: "EVERYDAY OUTDOORS",
+    description: "Gear for open-air days.",
+    image: "/categories/sports-outdoors.jpg",
+    href: "/categories/sports-outdoors",
+  },
+  {
+    id: "3",
+    label: "HOME",
+    title: "HOME BASE",
+    description: "Useful finds for living well.",
+    image: "/banners/about.jpg",
+    href: "/categories/home-kitchen",
+  },
+] as const;
+
+export const lifestyleDestinations = [
+  {
+    id: "1",
+    title: "AT HOME",
+    description: "Comfortable upgrades for daily living.",
+    image: "/banners/about.jpg",
+    href: "/categories/home-kitchen",
+    size: "large" as const,
+  },
+  {
+    id: "2",
+    title: "ON THE ROAD",
+    description: "Pack-ready essentials for the next trip.",
+    image: "/banners/promo-1.jpg",
+    href: "/shop?search=travel",
+    size: "medium" as const,
+  },
+  {
+    id: "3",
+    title: "OUTSIDE",
+    description: "Practical gear for open air and trails.",
+    image: "/categories/sports-outdoors.jpg",
+    href: "/categories/sports-outdoors",
+    size: "medium" as const,
+  },
+  {
+    id: "4",
+    title: "AT WORK",
+    description: "Desk tools that keep focus clear.",
+    image: "/categories/office-supplies.jpg",
+    href: "/categories/office-supplies",
+    size: "small" as const,
+  },
+  {
+    id: "5",
+    title: "FOR THE WEEKEND",
+    description: "Leisure finds for slower days.",
+    image: "/banners/featured.jpg",
+    href: "/shop",
+    size: "small" as const,
+  },
+] as const;
+
+export interface ExploreCategoryTile {
+  slug: string;
+  size: "large" | "medium" | "small";
+  descriptor: string;
+  labelOverride?: string;
+  href?: string;
+}
+
+export const exploreCategoryLayout: ExploreCategoryTile[] = [
+  { slug: "home-kitchen", size: "large" as const, descriptor: "Living spaces, made better" },
+  { slug: "electronics", size: "medium" as const, descriptor: "Tech that earns its place" },
+  { slug: "sports-outdoors", size: "medium" as const, descriptor: "Ready for open air", labelOverride: "Sports" },
+  { slug: "bathroom", size: "small" as const, descriptor: "Calm daily rituals" },
+  { slug: "beauty", size: "small" as const, descriptor: "Simple elevated care" },
+  { slug: "office-supplies", size: "small" as const, descriptor: "Clear-minded desks", labelOverride: "Workspace" },
+  { slug: "baby-products", size: "small" as const, descriptor: "Thoughtful family finds", labelOverride: "Family" },
+  { slug: "sports-outdoors", size: "small" as const, descriptor: "Movement outdoors", labelOverride: "Outdoor", href: "/categories/sports-outdoors" },
+  { slug: "fashion-accessories", size: "small" as const, descriptor: "Pack-ready style", labelOverride: "Travel", href: "/shop?search=travel" },
+  { slug: "pet-supplies", size: "small" as const, descriptor: "Comfort for companions", labelOverride: "Pets" },
+  { slug: "toys-games", size: "small" as const, descriptor: "Play worth gathering for" },
+  { slug: "health-wellness", size: "small" as const, descriptor: "Feel-good upgrades", labelOverride: "Wellness" },
 ];
 
 export const features: Feature[] = [
   {
     id: "1",
-    icon: "truck",
-    title: "Fast Shipping",
-    description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
+    icon: "compass",
+    title: "Thoughtful Selection",
+    description: "Curated products chosen for usefulness, quality and lasting value.",
   },
   {
     id: "2",
-    icon: "shield",
-    title: "Secure Checkout",
-    description: "Your payment information is protected with industry-standard encryption.",
+    icon: "tag",
+    title: "Everyday Value",
+    description: "Fair pricing on finds that earn a place in daily life.",
   },
   {
     id: "3",
-    icon: "rotate",
-    title: "Easy Returns",
-    description: "Hassle-free 30-day returns on most items. We make it simple.",
+    icon: "bag",
+    title: "Easy Shopping",
+    description: "Clear browsing, simple checkout and reliable order tracking.",
   },
   {
     id: "4",
-    icon: "headphones",
-    title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
-  },
-  {
-    id: "5",
-    icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    icon: "spark",
+    title: "Fresh Finds",
+    description: "New arrivals and seasonal edits added regularly.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
+  "cast-iron-skillet-set",
+  "packable-daypack",
+  "linen-shower-curtain",
+  "trail-dog-harness",
   "air-fryer",
-  "dog-bed",
-  "bath-towel-set",
-  "sunglasses-classic",
+  "mineral-spf-moisturizer",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
-  "bath-towel-set",
+  "insulated-steel-bottle",
+  "air-fryer",
+  "walnut-desk-organizer",
   "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
+  "canvas-weekender-tote",
+  "bath-towel-set",
   "dog-bed",
-  "electric-kettle",
+  "portable-solar-bank",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "packable-daypack",
+  "cast-iron-skillet-set",
+  "insulated-steel-bottle",
+  "walnut-desk-organizer",
+  "canvas-weekender-tote",
+  "clay-face-mask-trio",
+] as const;
+
+export const homepageEditSlugs = [
+  "packable-daypack",
+  "cast-iron-skillet-set",
+  "insulated-steel-bottle",
+  "walnut-desk-organizer",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "compact-camping-lantern",
+  "magnetic-geography-globe",
+  "weighted-sleep-mask",
+  "collapsible-silicone-bibs",
+  "noise-focus-timer",
+  "strategy-card-game",
 ] as const;
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
+  title: "Wherever Life Takes You",
   description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
-  buttonText: "Shop Deals",
-  buttonLink: "/shop?sale=true",
+    "From home base to open road — useful products selected for real life, not just display shelves.",
+  buttonText: "Shop the Edit",
+  buttonLink: "/shop",
   image: "/banners/featured.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  title: "WHY SHOP CARDENAS?",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "CARDENAS VENTURES LLC brings together practical finds, everyday upgrades and products worth a closer look — for home, travel, work and the outdoors.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "Thoughtful selection across 12+ categories",
+    "Everyday value without cutting corners",
+    "Easy shopping from browse to checkout",
+    "Fresh finds added throughout the season",
   ],
   buttonText: "Learn More About Us",
   buttonLink: "/about",
@@ -119,24 +211,24 @@ export const aboutSection = {
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
+  title: "THE CARDENAS EDIT",
   description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+    "A considered mix of practical finds, everyday upgrades and products worth taking a closer look at.",
   bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+  categorySlug: "home-kitchen",
 };
 
 export const bestSellerTabs = [
   { label: "All", slug: "all" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Home", slug: "home-kitchen" },
+  { label: "Outdoor", slug: "sports-outdoors" },
+  { label: "Tech", slug: "electronics" },
+  { label: "Wellness", slug: "health-wellness" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
+  title: "COME ALONG FOR THE FIND.",
+  description: "Fresh arrivals, useful discoveries and deals worth knowing about.",
   placeholder: "Enter your email address",
   buttonText: "Subscribe",
 };
