@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Globe, Mail, MapPin, Share2, Users } from "lucide-react";
+import { Globe, Mail, Share2, Users } from "lucide-react";
 import { company } from "@/data/company";
 import { footerLinks, paymentMethods } from "@/data/navigation";
 import { Container } from "@/components/ui/container";
@@ -41,16 +41,6 @@ export function Footer() {
             <div className="mt-7 space-y-3 text-sm text-primary-foreground/70">
               <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.22em] text-highlight">
                 {company.name}
-              </p>
-              <p className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary-foreground/50" />
-                <span>
-                  {company.address.street}
-                  <br />
-                  {company.address.city}, {company.address.state} {company.address.zip}
-                  <br />
-                  {company.address.country}
-                </span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-primary-foreground/50" />

@@ -34,7 +34,7 @@ export function CustomerReviews() {
             <figcaption className="relative mt-8 flex items-center gap-4">
               <span className="relative h-12 w-12 overflow-hidden rounded-full border border-white/30">
                 <Image
-                  src="/reviews/review-1.jpg"
+                  src={featured.image}
                   alt={featured.name}
                   fill
                   sizes="48px"

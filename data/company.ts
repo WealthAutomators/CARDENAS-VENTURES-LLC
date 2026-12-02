@@ -5,13 +5,6 @@ export const company = {
   description:
     "CARDENAS VENTURES LLC is a premium marketplace for useful products, fresh ideas and everyday upgrades — for home, travel, work and wherever life takes you.",
   email: "cardenasventuresllc@gmail.com",
-  address: {
-    street: "8282 N HARGRAVE ST",
-    city: "CAMAS",
-    state: "WA",
-    zip: "98607",
-    country: "United States",
-  },
   social: {
     instagram: "https://instagram.com/cardenasventuresllc",
     facebook: "https://facebook.com/cardenasventuresllc",

@@ -32,7 +32,7 @@ export default function AboutPage() {
               we curate products that deliver real value.
             </p>
             <p className="mt-4">
-              Based in Camas, Washington, we partner with trusted suppliers to offer thoughtful
+              We partner with trusted suppliers to offer thoughtful
               selection and fair pricing. Every product is chosen for usefulness and quality, and our
               team is focused on a smooth experience from browsing to checkout.
             </p>
