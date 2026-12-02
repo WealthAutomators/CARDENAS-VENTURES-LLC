@@ -23,7 +23,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     text: "We reach for the Washed Linen Shower Curtain after every shower almost daily. Sturdy, easy to use, and machine washable turned out to be genuinely useful.",
     image: "/products/linen-shower-curtain-1.jpg",
-    location: "Camas, WA",
+    location: "Austin, TX",
   },
   {
     id: "4",
@@ -79,6 +79,6 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     text: "The HD Video Baby Monitor feels well made and looks even better in person. Two-way audio, temperature sensor — every detail works the way it should.",
     image: "/products/baby-monitor-1.jpg",
-    location: "Camas, WA",
+    location: "Denver, CO",
   },
 ];
